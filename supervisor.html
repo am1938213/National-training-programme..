@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نموذج تقييم المشرف - البرنامج الوطني للتدريب</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js" defer></script>
+</head>
+<body class="portal-page">
+  <div class="sidebar">
+    <h3>تقييم المشرف</h3>
+    <ul style="list-style:none; padding:0;">
+      <li><a href="#eval-form" style="color:white; text-decoration:none; display:block; padding:10px;">📋 نموذج التقييم</a></li>
+    </ul>
+    <button class="logout-btn">🚪 خروج</button>
+  </div>
+
+  <div style="margin-right:250px; padding:2rem 0;">
+    <h1 style="color:#1A3C6E;">نموذج تقييم الطالب من مشرف العمل</h1>
+
+    <form id="supervisorForm">
+      <div class="form-group">
+        <label>الطالب</label>
+        <select name="studentId" id="studentSelect" required>
+          <option>اختر الطالب...</option>
+        </select>
+      </div>
+
+      <!-- محور 1 -->
+      <h3>المحور 1 — الالتزام والسلوك المهني (1-5)</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-bottom:2rem;">
+        <div class="form-group">
+          <label>الالتزام بالمواعيد</label>
+          <select name="axis1.punctuality" required><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+        </div>
+        <div class="form-group">
+          <label>الزي المهني وPPE</label>
+          <select name="axis1.uniform" required>...</select>
+        </div>
+        <div class="form-group">
+          <label>احترام الأنظمة</label>
+          <select name="axis1.discipline" required>...</select>
+        </div>
+        <div class="form-group">
+          <label>روح الفريق</label>
+          <select name="axis1.teamwork" required>...</select>
+        </div>
+        <div class="form-group">
+          <label>التواصل الفعال</label>
+          <select name="axis1.communication" required>...</select>
+        </div>
+      </div>
+      <p><strong>معدل المحور 1: <span id="axis1Avg">0</span></strong></p>
+
+      <!-- محور 2 & 3 similar structure -->
+      <!-- ... abbreviated ... -->
+
+      <div class="form-group">
+        <label>التقييم النهائي من 5: <strong><span id="finalScore">0</span></strong></label>
+      </div>
+      
+      <div class="form-group">
+        <label>ملاحظات المشرف</label>
+        <textarea name="supervisorNotes" rows="4"></textarea>
+      </div>
+
+      <div style="display:flex; gap:1rem;">
+        <button type="submit" class="btn">حفظ وإرسال</button>
+        <button type="button" class="btn btn-secondary" onclick="printEval()">طباعة</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Auto-calculate avgs on change
+    document.querySelectorAll('select[name^="axis"]').forEach(select => {
+      select.onchange = calculateAverages;
+    });
+
+    function calculateAverages() {
+      // Logic to calc axis avgs & final score
+      // Display in spans
+    }
+
+    window.printEval = () => {
+      window.print();
+    };
+  </script>
+</body>
+</html>

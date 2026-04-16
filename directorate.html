@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة المديرية - البرنامج الوطني للتدريب</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js" defer></script>
+</head>
+<body class="portal-page">
+  <div class="sidebar">
+    <h3>بوابة المديرية</h3>
+    <ul style="list-style:none; padding:0;">
+      <li><a href="#dashboard" style="color:white; text-decoration:none; display:block; padding:10px;">📊 لوحة التحكم</a></li>
+      <li><a href="#schools" style="color:white; text-decoration:none; display:block; padding:10px;">🏫 المدارس</a></li>
+      <li><a href="#reports" style="color:white; text-decoration:none; display:block; padding:10px;">📋 التقارير</a></li>
+    </ul>
+    <button class="logout-btn">🚪 خروج</button>
+  </div>
+
+  <div style="margin-right:250px; padding:2rem 0;">
+    <h1 style="color:#1A3C6E;">بوابة المديرية</h1>
+    <p>واجهة تشغيلية لمتابعة التنفيذ على مستوى الميدان: متابعة سير التدريب، إعداد التقارير الدورية، دعم المدارس ومراقبة جودة التطبيق</p>
+
+    <section id="dashboard">
+      <div class="cards-grid">
+        <div class="card">
+          <div class="number loading-container" id="field-active">0</div>
+          <p>الطلبة النشطون في الميدان</p>
+        </div>
+        <div class="card">
+          <div class="number loading-container" id="field-schools">0</div>
+          <p>المدارس المشاركة</p>
+        </div>
+        <div class="card">
+          <div class="number loading-container" id="completion-rate">0%</div>
+          <p>معدل الإنجاز</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="schools">
+      <h2>المدارس المشاركة</h2>
+      <div class="loading-container">جاري تحميل البيانات...</div>
+      <table class="table" id="schools-table" style="display:none;">
+        <thead>
+          <tr>
+            <th>اسم المدرسة</th>
+            <th>عدد الطلبة</th>
+            <th>الحالة</th>
+            <th>دعم</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="reports">
+      <h2>إعداد التقارير الدورية</h2>
+      <button class="btn" onclick="generateReport()">توليد تقرير تلقائي</button>
+      <div id="report-output" style="margin-top:2rem; background:white; padding:2rem; border-radius:10px; display:none;"></div>
+    </section>
+  </div>
+</body>
+</html>

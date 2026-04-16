@@ -1,0 +1,493 @@
+/* National Training Program - RTL Arabic Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 1.6;
+  color: #2C2C2C;
+  background-color: #F8F9FA;
+}
+
+/* Container Settings 
+   تنسيق الحاوية لتشمل كامل العرض
+*/
+.container {
+  width: 100%;
+  max-width: 100%; 
+  margin: 0;
+  padding: 0 40px;
+}
+
+/* Header/Nav Styles 
+   تنسيقات رأس الصفحة والقائمة
+*/
+header {
+  background: linear-gradient(135deg, #2E8B57 0%, #1A3C6E 100%);
+  color: white;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.ministry-logo {
+  width: 60px;
+  height: auto;
+}
+
+/* Hero Section 
+   قسم الواجهة والترحيب
+*/
+.hero {
+  background: linear-gradient(rgba(26,60,110,0.8), rgba(46,139,87,0.8)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDgwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjMUExQzY2RSIvPgo8L3N2Zz4=');
+  background-size: cover;
+  color: white;
+  text-align: center;
+  padding: 100px 0;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero video {
+  max-width: 1200px;
+  width: 90%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 2rem;
+}
+
+/* Grid System 
+   نظام توزيع البطاقات
+*/
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 4rem 0;
+  width: 100%; 
+}
+
+/* Card Component 
+   تم التعديل هنا لغلق الفراغ وإصلاح التداخل
+*/
+.card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  
+  /* الحل البرمجي لإنهاء الخانة تحت الزر مباشرة */
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: auto;
+  justify-content: flex-start;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #F4A623;
+}
+
+.card h2, .card h3 {
+  margin-bottom: 1rem;
+  color: #1A3C6E;
+}
+
+/* حماية النص من تداخل الأزرار */
+.card p {
+  color: #666;
+  margin-bottom: 35px;
+  flex-grow: 0;
+}
+
+/* Statistics Style */
+.stats-card .number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #1A3C6E;
+  animation: countUp 2s ease-out;
+}
+
+/* Value Added Section 
+   قسم القيمة المضافة
+*/
+.value-added-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 2rem 0 4rem;
+    width: 100%;
+}
+
+.value-added-grid .card {
+    flex: 1;
+    min-width: 0;
+    padding: 1.2rem 0.8rem;
+    text-align: center;
+    min-height: auto; 
+}
+
+.value-added-grid h3 {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-top: 10px;
+    color: #1A3C6E;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(100%);
+    width: 280px;
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+/* Logout Button */
+.logout-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #F4A623;
+  color: #2C2C2C;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  z-index: 300;
+}
+
+/* Forms & Inputs 
+   تنسيق حقول الإدخال
+*/
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #1A3C6E;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: 'Tajawal', sans-serif;
+  transition: border-color 0.3s;
+}
+
+/* Buttons 
+   تنسيق الأزرار
+*/
+.btn {
+  background: linear-gradient(135deg, #1A3C6E, #2E8B57);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer;
+  transition: transform 0.3s;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.btn-secondary {
+  background: #F4A623;
+  color: #2C2C2C;
+  width: fit-content;
+  align-self: center;
+  margin-top: auto;
+}
+
+/* Table Settings 
+   تنسيقات الجداول
+*/
+.table-container {
+  overflow-x: auto;
+  margin: 2rem 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.table th, .table td {
+  padding: 15px;
+  text-align: right;
+  border-bottom: 1px solid #eee;
+}
+
+.table th {
+  background: #1A3C6E;
+  color: white;
+}
+
+/* Charts Section 
+   تنسيق الرسوم البيانية
+*/
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.chart-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Animations 
+   الحركات والمؤثرات
+*/
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #1A3C6E;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Toast Messages 
+   تنسيق إشعارات النظام
+*/
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.toast {
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Footer & QR Section */
+.qr-section {
+  text-align: center;
+  padding: 2rem;
+  background: #1A3C6E;
+  color: white;
+  margin-top: 4rem;
+  width: 100%;
+}
+
+#qrcode {
+  margin: 1rem auto;
+  padding: 10px;
+  background: white;
+  width: fit-content;
+}
+
+.spacer-sm { height: 10px; }
+.spacer-md { height: 20px; }
+.spacer-lg { height: 30px; }
+
+.p-10 { padding: 10px; }
+.p-20 { padding: 20px; }
+.m-10 { margin: 10px; }
+.m-20 { margin: 20px; }
+
+.border-radius-5 { border-radius: 5px; }
+.border-radius-10 { border-radius: 10px; }
+
+
+main > section:nth-of-type(3) .cards-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important; /* يمنع الترتيب العمودي نهائياً */
+    justify-content: space-between !important;
+    gap: 15px !important;
+    grid-template-columns: none !important;
+}
+
+main > section:nth-of-type(3) .cards-grid .card {
+    flex: 1 !important;
+    min-width: 0 !important;
+    padding: 1.5rem 0.5rem !important;
+}
+
+/* استهداف قسم البوابات (القسم الخامس) لضمان ظهوره في صفين (3 في كل صف) */
+main > section:nth-of-type(5) .cards-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    grid-template-columns: none !important;
+}
+
+main > section:nth-of-type(5) .cards-grid .card {
+    flex: 0 0 calc(33.333% - 1.4rem) !important;
+    min-width: 0 !important;
+}
+
+/* الحفاظ على التجاوب في الشاشات الصغيرة */
+@media (max-width: 992px) {
+    main > section:nth-of-type(3) .cards-grid { flex-wrap: wrap !important; }
+    main > section:nth-of-type(3) .cards-grid .card { flex: 0 0 calc(33.333% - 1rem) !important; }
+    main > section:nth-of-type(5) .cards-grid .card { flex: 0 0 calc(50% - 1rem) !important; }
+}
+
+@media (max-width: 600px) {
+    main > section:nth-of-type(3) .cards-grid .card,
+    main > section:nth-of-type(5) .cards-grid .card {
+        flex: 0 0 100% !important;
+    }
+}
+
+/* إضافة قسم الخطة التدريبية المخططة ليكون أفقي ثابت 100% */
+.training-plan-section {
+    width: 100% !important;
+    padding: 40px 0 !important;
+    overflow: visible !important; /* نجعله مرئياً ونلغي السكرول هنا */
+}
+
+.plan-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 15px !important;
+    width: 100% !important;
+    overflow-x: auto !important; /* السكرول يعمل هنا فقط */
+    padding: 10px 5px 20px !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.plan-card {
+    background: white !important;
+    flex: 1 !important; /* هذا يجعله يتوزع على كامل العرض في الكمبيوتر */
+    min-width: 0; /* يسمح له بالتقلص بشكل صحيح */
+    min-height: 180px !important;
+    padding: 20px 10px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+    border: 1px solid #eef0f2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    transition: transform 0.3s ease !important;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px) !important;
+}
+
+.plan-value {
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    color: #1A3C6E !important;
+    margin-bottom: 5px !important;
+}
+
+.plan-label {
+    font-size: 0.95rem !important;
+    color: #555 !important;
+    font-weight: 500 !important;
+}
+
+/* تخصيص مظهر شريط التمرير للسكرول */
+.training-plan-section::-webkit-scrollbar {
+    height: 6px;
+}
+.training-plan-section::-webkit-scrollbar-thumb {
+    background: #1A3C6E;
+    border-radius: 10px;
+}
+/* تعديل قسم القيمة المضافة للهاتف فقط */
+@media (max-width: 600px) {
+    /* سكرول الخطة التدريبية */
+    .plan-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 15px !important;
+        padding-bottom: 20px !important;
+    }
+
+    /* هنا نعيد الحجم الثابت للخانات في الهاتف فقط */
+    .plan-card {
+        flex: 0 0 180px !important;
+        min-width: 180px !important;
+    }
+    
+    /* جعل القيمة المضافة تحت بعضها */
+    .value-added-grid {
+        flex-direction: column !important;
+    }
+    .value-added-grid .card {
+        width: 100% !important;
+    }
+}

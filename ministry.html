@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الوزارة - البرنامج الوطني للتدريب</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="portal-page">
+  <div class="sidebar">
+    <h3>لوحة التحكم</h3>
+    <ul style="list-style:none; padding:0;">
+      <li><a href="#" onclick="initMinistryDashboard()" style="color:white; text-decoration:none; display:block; padding:10px;">📊 الإحصائيات</a></li>
+      <li><a href="#providers" style="color:white; text-decoration:none; display:block; padding:10px;">🏭 مزودو التدريب</a></li>
+      <li><a href="#" onclick="logout()" style="color:white; text-decoration:none; display:block; padding:10px;">🚪 تسجيل الخروج</a></li>
+    </ul>
+    <button class="logout-btn" style="display:none;">🚪 خروج</button>
+  </div>
+
+  <div style="margin-right:250px; padding:2rem 0;">
+    <header style="margin-bottom:3rem;">
+      <h1 style="color:#1A3C6E;">بوابة الوزارة</h1>
+      <p>منصة إشراف ومتابعة شاملة تتيح: مراقبة الأداء العام للبرنامج، إصدار تقارير تحليلية متقدمة تشمل: عدد المتدربين، التوزيع الجغرافي، نسب الإنجاز، اعتماد جهات التدريب، إصدار الشهادات الرسمية للطلبة</p>
+    </header>
+
+    <!-- Stats Cards -->
+    <div class="cards-grid">
+      <div class="card">
+        <div class="number loading-container" id="total-students">0</div>
+        <p>عدد المتدربين الكلي</p>
+      </div>
+      <div class="card">
+        <div class="number loading-container" id="active-students">0</div>
+        <p>المتدربون النشطون</p>
+      </div>
+      <div class="card">
+        <div class="number loading-container" id="completed-students">0</div>
+        <p>المتدربون المنتهون</p>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="cards-grid">
+      <div class="card">
+        <h3>التوزيع الجغرافي</h3>
+        <canvas id="geoChart" class="chart-container"></canvas>
+      </div>
+      <div class="card">
+        <h3>نسب الإنجاز</h3>
+        <div style="height:300px; display:flex; align-items:center; justify-content:center;">
+          <canvas id="completionChart" width="200" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Providers Table -->
+    <section id="providers">
+      <h2 style="margin:3rem 0 1rem; color:#1A3C6E;">مزودو التدريب المعتمدون</h2>
+      <div class="loading-container" style="text-align:center; padding:2rem;">
+        <div class="loading"></div> جاري تحميل البيانات...
+      </div>
+      <table class="table" id="providers-table" style="display:none;">
+        <thead>
+          <tr>
+            <th>اسم المزود</th>
+            <th>المحافظة</th>
+            <th>حالة الاعتماد</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    // Ministry specific init
+    function initMinistryDashboard() {
+      // Live counts (calls global onSnapshot)
+      // Charts update on data change in global script
+    }
+    
+    window.printCert = (studentId) => {
+      window.open(`data:application/pdf,شهادة إتمام للطالب ID: ${studentId}`);
+    };
+  </script>
+</body>
+</html>

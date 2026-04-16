@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الطالب - البرنامج الوطني للتدريب</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js" defer></script>
+</head>
+<body class="portal-page">
+  <div class="sidebar">
+    <h3>بوابة الطالب</h3>
+    <ul style="list-style:none; padding:0;">
+      <li><a href="#daily-eval" style="color:white; text-decoration:none; display:block; padding:10px;">📝 التقييم اليومي</a></li>
+      <li><a href="#history" style="color:white; text-decoration:none; display:block; padding:10px;">📊 سجل التقييمات</a></li>
+    </ul>
+    <button class="logout-btn">🚪 خروج</button>
+  </div>
+
+  <div style="margin-right:250px; padding:2rem 0;">
+    <h1 style="color:#1A3C6E;">متابعة الطالب — التقييم اليومي</h1>
+    <p>نموذج ذكي يعزز التفكير والتطوير الذاتي يملأه الطالب يومياً</p>
+
+    <!-- Daily Evaluation Form -->
+    <section id="daily-eval">
+      <h2>التقييم اليومي الذكي</h2>
+      <form id="dailyEvalForm">
+        <div class="form-group">
+          <label>ماذا تعلمت اليوم؟</label>
+          <textarea name="learned" required rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>ما التحديات التي واجهتك؟</label>
+          <textarea name="challenges" required rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>كيف تعاملت معها؟</label>
+          <textarea name="solutions" required rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>ماذا ستطور في الأسبوع القادم؟</label>
+          <textarea name="nextWeekPlan" required rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn">حفظ التقييم اليومي</button>
+        <p style="font-size:0.9rem; color:#666; margin-top:1rem;">* لا يمكن تسجيل أكثر من تقييم واحد في نفس اليوم</p>
+      </form>
+    </section>
+
+    <!-- History Timeline -->
+    <section id="history">
+      <h2>سجل التقييمات السابقة</h2>
+      <div class="loading-container">جاري تحميل سجل التقييمات...</div>
+      <div id="evals-timeline" style="display:none;"></div>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById('dailyEvalForm').onsubmit = async (e) => {
+      e.preventDefault();
+      // Global handler checks date uniqueness, saves to dailyEvaluations
+    };
+  </script>
+</body>
+</html>
